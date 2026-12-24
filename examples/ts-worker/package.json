@@ -11,5 +11,5 @@
     "db:check": "omarchy-db check"
   },
   "dependencies": { "@omarchy/db": "file:../../ts", "drizzle-orm": "^0.45.4" },
-  "devDependencies": { "better-sqlite3": "^13.0.3", "miniflare": "^5.20261217.1", "vitest": "^5.1.0", "typescript": "~5.9.0", "@types/node": "^24", "@cloudflare/workers-types": "^5.20261107.1" }
+  "devDependencies": { "better-sqlite3": "^13.2.0", "miniflare": "^5.20261217.1", "vitest": "^5.1.2", "typescript": "~5.9.0", "@types/node": "^24", "@cloudflare/workers-types": "^5.20261107.1" }
 }
