@@ -28,3 +28,8 @@ packages = ["src/omarchy_db"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv]
+# Third-party releases must be 48 hours old before we take them (a hijacked release is usually pulled within that).
+# Our own packages are exempt. Override one only with the owner's permission: add it here with a comment saying why.
+exclude-newer = "48 hours"

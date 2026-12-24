@@ -16,3 +16,7 @@ How an app adopts it: [docs/ADOPTING.md](docs/ADOPTING.md).
 **Tests:** `pytest python` and the examples (`pytest`, `pytest --pg`, `dbtool check`); `npm test` in `ts/` and the TS examples with `OMARCHY_DB_TEST_ENGINE=pglite|postgres|sqlite|d1`. CI runs all of them against a PostgreSQL 18 service container.
 
 Licence: MIT.
+
+## Dependencies: stay current
+
+**Updating needs no permission: stay current, major versions included.** A third-party release must be 48 hours old before we take it, in case it was hijacked; our own packages are exempt. `[tool.uv]` `exclude-newer`, `.npmrc` `min-release-age` and the Dependabot `cooldown` enforce this where the repo has them. Override it only with the owner's permission, per package, with a comment saying why (`exclude-newer-package` in `pyproject.toml`; `min-release-age-exclude[]` in `.npmrc`). Dependabot security updates skip the cooldown, and one can fail on a fix younger than 48 hours: that needs the same override.
