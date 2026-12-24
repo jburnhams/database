@@ -1,4 +1,6 @@
-name: omarchy_db
+# The one job a PR waits for: both libraries and their example apps against one PostgreSQL 18, also nightly (the
+# "drift between SQLite and Postgres" check from docs/PLAN.md). Add checks as steps here, not as new jobs.
+name: CI
 
 # The library and the example app, on SQLite and on a real PostgreSQL 18, on every push/PR and nightly
 # (the nightly run is the "drift between SQLite and Postgres" check from docs/PLAN.md).
@@ -10,8 +12,12 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  test:
+  ci:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -41,13 +47,15 @@ jobs:
       - name: Example migrations match the models, on both engines
         working-directory: examples/notes
         run: $GITHUB_WORKSPACE/.venv/bin/dbtool check
-
-  # The reusable workflow apps call (app-db.yml), run on the example app with this commit of the library.
-  example-app-workflow:
-    uses: ./.github/workflows/app-db.yml
-    with:
-      directory: examples/notes
-      install: uv pip install -e .
-      tests: tests
-      pythonpath: "."
-      library-ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Library
+        working-directory: ts
+        run: npm install && npm run build && npx vitest run
+      - name: ts-notes (Postgres app) on PGlite and Postgres, and check
+        working-directory: examples/ts-notes
+        run: npm install && npx vitest run && OMARCHY_DB_TEST_ENGINE=postgres npx vitest run && npx omarchy-db check
+      - name: ts-worker (D1 app) on SQLite and D1, and check
+        working-directory: examples/ts-worker
+        run: npm install && npx vitest run && OMARCHY_DB_TEST_ENGINE=d1 npx vitest run && npx omarchy-db check

@@ -1,0 +1,21 @@
+# Nothing waits for this. It tests the reusable workflow apps call (app-db.yml) on the example app with this commit of
+# the library. A failure here is still a real failure to fix.
+name: Extended
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "27 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  example-app-workflow:
+    uses: ./.github/workflows/app-db.yml
+    with:
+      directory: examples/notes
+      install: uv pip install -e .
+      tests: tests
+      pythonpath: "."
+      library-ref: ${{ github.sha }}
