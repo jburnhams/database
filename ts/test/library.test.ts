@@ -80,7 +80,7 @@ describe("SQLite table rebuild with foreign keys and data", () => {
 
   it("fails atomically on D1 (Miniflare), which cannot switch foreign keys off, with the data intact", async () => {
     const p = await setup("rebuild_d1");
-    const { Miniflare, convertV4MiniflareOptions } = await import("miniflare");
+    const miniflare: any = await import("miniflare"); const { Miniflare } = miniflare; const convertV4MiniflareOptions = miniflare.convertV4MiniflareOptions ?? ((o: unknown) => o);
     const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: "export default { fetch() { return new Response('') } }", d1Databases: ["DB"] }));
     try {
       const d1: any = await mf.getD1Database("DB");
@@ -181,7 +181,7 @@ describe("D1 refuses a rebuild that would cascade into child rows", () => {
     await generate("sqlite", await tables(dir), p.migrationsDir, "initial");
     setSchema(dir, "cascade_d1", "sqlite", CASCADE_V1.replace("name: text() }", "name: text().notNull() }"));
     await generate("sqlite", await tables(dir), loadProject(dir).migrationsDir, "name not null");
-    const { Miniflare, convertV4MiniflareOptions } = await import("miniflare");
+    const miniflare: any = await import("miniflare"); const { Miniflare } = miniflare; const convertV4MiniflareOptions = miniflare.convertV4MiniflareOptions ?? ((o: unknown) => o);
     const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: "export default { fetch() { return new Response('') } }", d1Databases: ["DB"] }));
     try {
       const d1: any = await mf.getD1Database("DB");
