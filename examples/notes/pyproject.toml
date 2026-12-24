@@ -22,3 +22,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["notes"]
+
+[tool.uv]
+# Third-party releases must be 48 hours old (see the README, "Dependencies: stay current"); ours is exempt.
+exclude-newer = "48 hours"
+exclude-newer-package = { omarchy-db = false }
