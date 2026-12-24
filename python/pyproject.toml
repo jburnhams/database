@@ -2,7 +2,7 @@
 name = "omarchy-db"
 version = "0.1.0"
 description = "One shared PostgreSQL with a schema per app: connect, SQLAlchemy dataclass models, Alembic migrations, dbtool, pytest fixtures (SQLite or Postgres)"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = "MIT"
 dependencies = [
     "sqlalchemy>=2.0",

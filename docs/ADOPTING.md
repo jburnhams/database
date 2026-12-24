@@ -201,4 +201,4 @@ beforeEach(async () => { t = await freshDb(schema); });
 afterEach(() => t.close());
 afterAll(dropTemplates);
 ```
-Importing `@omarchy/db/testing` switches on the guard: any `pg` connection to a non-`omdb_*` database fails the test. Run `npx vitest run` (default engine) and with `OMARCHY_DB_TEST_ENGINE=postgres` or `=d1`; CI does all four (`.github/workflows/typescript.yml`). Give vitest `testTimeout: 60_000` for the server runs.
+Importing `@omarchy/db/testing` switches on the guard: any `pg` connection to a non-`omdb_*` database fails the test. Run `npx vitest run` (default engine) and with `OMARCHY_DB_TEST_ENGINE=postgres` or `=d1`; CI does all four (`.github/workflows/ci.yml`). Give vitest `testTimeout: 60_000` for the server runs.
