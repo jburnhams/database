@@ -79,9 +79,12 @@ export async function freshDb<S extends Schema>(schema: S, opts: { engine?: Engi
     return { db: drizzle(client, { schema }), engine, client, close: async () => { client.close(); } };
   }
   // d1
-  const { Miniflare } = await import("miniflare");
+  // Miniflare 5 takes these options through a converter that 4 (still an allowed peer) does not have.
+  const miniflare: any = await import("miniflare");
+  const { Miniflare } = miniflare;
+  const convert = miniflare.convertV4MiniflareOptions ?? ((o: unknown) => o);
   const { drizzle } = await import("drizzle-orm/d1");
-  const mf = new Miniflare({ modules: true, script: "export default { fetch() { return new Response('') } }", d1Databases: ["DB"] });
+  const mf = new Miniflare(convert({ modules: true, script: "export default { fetch() { return new Response('') } }", d1Databases: ["DB"] }));
   const client = await mf.getD1Database("DB");
   await migrateD1(client as any, dir);
   return { db: drizzle(client as any, { schema }), engine, client, close: () => mf.dispose() };
